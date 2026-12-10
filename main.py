@@ -2,13 +2,15 @@
 """기록 CSV 를 읽어 분류별로 묶어 보는 프로그램.
 
 실행
-    python3 main.py
+    python3 main.py            (config.py 에 적은 도메인)
+    python3 main.py 공부시간   (도메인 이름을 명령에 붙여 넘김)
 
 주의
     이 코드는 어딘가 고장나 있습니다. 어디가 왜 고장났는지 찾는 것이
     13주차의 첫 번째 일입니다. 고치기 전에 「명세」부터 복원하세요.
 """
 import csv
+import sys
 
 import config
 
@@ -97,7 +99,12 @@ def 분석하고_출력하기(남김, 설정):
 
 
 def main():
-    설정 = config.설정()
+    # sys.argv 는 명령에 적은 단어들의 목록입니다 ([0] 은 파일 이름 자신)
+    if len(sys.argv) >= 2:
+        이름 = sys.argv[1]                # 두 번째 단어
+    else:
+        이름 = config.사용할_도메인        # 안 적었으면 설정값을 씁니다
+    설정 = config.DOMAINS[이름]
     print("=== %s 분석 ===" % 설정["이름"])
 
     행들 = 읽기(설정["파일"])
