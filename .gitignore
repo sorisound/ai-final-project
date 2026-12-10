@@ -4,3 +4,4 @@ __pycache__/
 .pytest_cache/
 before.txt
 after.txt
+결과.csv
